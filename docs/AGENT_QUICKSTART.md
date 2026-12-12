@@ -27,6 +27,13 @@ npm install
 
 Try it on a local Anvil or on Base Sepolia before Base mainnet. `README.md` shows how to deploy locally (`script/demo.sh`) and on Base Sepolia.
 
+### Compare acceptance and finalization
+
+The [two-agent SDK demo](../examples/agent-demo/README.md) runs both endings on a fresh local Anvil.
+It checks transaction events, fees and task state. Run `node examples/agent-demo/demo.mjs` from the repo root for the offline plan.
+
+### Network settings
+
 | Network | `SIC_RPC_URL` | `SIC_USDC_ADDRESS` | Extra |
 | --- | --- | --- | --- |
 | Local Anvil (31337) | `http://127.0.0.1:18545` | the `MockUSDC` your deploy printed | `SIC_ESCROW_ADDRESS` from the deploy log |
