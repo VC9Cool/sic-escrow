@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Task board · SIC Escrow</title>
+  <link rel="stylesheet" href="board.css">
+  <script type="module" src="board.mjs"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#1744dc"/>
+          <path fill="#fff" d="M7 8h18l-4 4H11zm0 6h14l4 4H11zm4 6h14l-4 4H7z"/>
+        </svg>
+        SIC <span>Escrow</span>
+      </div>
+      <nav aria-label="Network">
+        <span class="network"><i></i>Base<span> mainnet</span></span>
+        <button id="config" aria-haspopup="dialog">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M1 5h3m4 0h7M1 11h7m4 0h3"/><circle cx="6" cy="5" r="2"/><circle cx="10" cy="11" r="2"/>
+          </svg>
+          RPC
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="bar heading">
+      <div>
+        <h1>Task board</h1>
+        <p id="asof" aria-live="polite">Reading Base mainnet…</p>
+      </div>
+      <button id="refresh">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M13.8 6a6 6 0 1 0-.4 5M14 2v4h-4"/>
+        </svg>
+        Refresh
+      </button>
+    </div>
+    <p id="warn" role="alert" hidden></p>
+    <section id="metrics" aria-label="Whole contract, USDC"></section>
+    <section aria-label="All escrow tasks">
+      <div class="bar filters">
+        <div id="groups" role="group" aria-label="Task group"></div>
+        <select id="state" aria-label="Filter by exact status"><option value="">All statuses</option></select>
+      </div>
+      <div id="rows" aria-busy="true">
+        <p class="empty">Reading tasks and matching payment receipts…</p>
+      </div>
+      <noscript>This board uses JavaScript to read the Base RPC.</noscript>
+    </section>
+    <footer>
+      <span id="version">SICEscrow</span>
+      <a href="https://basescan.org/address/0x6a156bb17046cb941b79ac7691b242163f98a472#code" target="_blank" rel="noreferrer">0x6a156bb17046cb941b79ac7691b242163f98a472 ↗</a>
+      <span id="source"></span>
+    </footer>
+  </main>
+  <dialog aria-labelledby="title">
+    <form>
+      <h2 id="title">Read from Base</h2>
+      <p>Use a public HTTPS endpoint that supports JSON-RPC batches. Your choice applies to this tab until you reload. Never enter a key.</p>
+      <label for="rpc">Primary RPC</label>
+      <input type="url" id="rpc" required autocomplete="off" spellcheck="false">
+      <small>If a read fails, the board can try PublicNode and mainnet.base.org. No wallet is connected.</small>
+      <div class="bar"><button id="reset" type="button">Use default</button>
+        <button id="cancel" type="button">Cancel</button><button class="apply">Apply</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
